@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA CBA 101: Front Office Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="brandHomeBtn" class="brand-btn" title="Return to Curriculum Map">
+          <span class="brand-badge">CBA 101</span>
+          <span class="brand-title">Front Office Mastery</span>
+        </button>
+        <span class="source-pill" title="Based on Bobby Marks' Sports Business Classroom CBA 101 Cheat Sheet">
+          Ref: Bobby Marks SBC Guide
+        </span>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-chip" title="Your current Front Office Rank">
+          <span class="stat-label">Rank</span>
+          <span id="rankDisplay" class="stat-value accent">Video Intern</span>
+        </div>
+        <div class="stat-chip" title="Total Mastery Points earned">
+          <span class="stat-label">XP</span>
+          <span id="xpDisplay" class="stat-value mono">0</span>
+        </div>
+        <div class="stat-chip" title="Questions solved">
+          <span class="stat-label">Solved</span>
+          <span id="solvedDisplay" class="stat-value mono">0 / 48</span>
+        </div>
+        <div class="stat-chip" title="First-attempt accuracy">
+          <span class="stat-label">1st-Try</span>
+          <span id="accuracyDisplay" class="stat-value mono">—</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openRefBtn" class="btn btn-secondary btn-sm">
+          <span>Cap Cheat Sheet</span>
+        </button>
+        <label class="toggle-wrap" title="Allow jumping to any tier immediately without completing earlier tiers">
+          <input type="checkbox" id="freeExploreToggle" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Unlock All</span>
+        </label>
+        <button id="resetProgressBtn" class="btn btn-ghost btn-sm" title="Reset saved progress">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Area -->
+    <main id="mainContainer" class="main-container">
+      <!-- Views rendered by app.js:
+           1. Curriculum Map (Home)
+           2. Module Briefing (Ground-up lesson before quiz)
+           3. Question / Scenario Arena
+           4. Module Complete Summary -->
+    </main>
+  </div>
+
+  <!-- CBA Quick Reference Modal -->
+  <div id="refModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="refModalTitle">CBA 101 Quick Reference</h2>
+          <p class="modal-subtitle">2023 CBA Rules &amp; 2024-25 Projections (Bobby Marks SBC Cheat Sheet)</p>
+        </div>
+        <button id="closeRefBtn" class="icon-close" aria-label="Close reference sheet">&times;</button>
+      </div>
+      <div class="modal-tabs" id="refTabs">
+        <button class="ref-tab active" data-tab="thresholds">Thresholds &amp; Tax</button>
+        <button class="ref-tab" data-tab="exceptions">Exceptions</button>
+        <button class="ref-tab" data-tab="aprons">Aprons &amp; Trades</button>
+        <button class="ref-tab" data-tab="holds">Cap Holds &amp; Max</button>
+        <button class="ref-tab" data-tab="calendar">Key Dates</button>
+      </div>
+      <div id="refBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
